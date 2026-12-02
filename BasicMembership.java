@@ -1,23 +1,22 @@
-
 package club.model;
 
-public class BasicMembership extends Membership {
+public class BasicMembership extends Membership{
 
-    public BasicMembership(String name, int months) {
+    public BasicMembership(String name, int months){
         super(name, months);
     }
 
-    public BasicMembership(String name) {
+    public BasicMembership(String name){
         super(name);
     }
 
     @Override
-    public String type() {
+    public String type(){
         return "BASIC";
     }
 
     @Override
-    protected double monthlyFee() {
+    protected double monthlyFee(){
         return 1000;
     }
 }
