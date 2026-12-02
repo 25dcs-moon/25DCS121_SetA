@@ -1,54 +1,38 @@
-
 package club.model;
-
-public class PremiumMembership extends Membership implements Freezable {
-
+public class PremiumMembership extends Membership implements Freezable{
     private int frozenDays = 0;
-
-    public PremiumMembership(String name, int months) {
+    public PremiumMembership(String name, int months){
         super(name, months);
     }
-
-    public PremiumMembership(String name) {
+    public PremiumMembership(String name){
         super(name);
     }
-
     @Override
-    public String type() {
+    public String type(){
         return "PREMIUM";
     }
-
     @Override
-    protected double monthlyFee() {
+    protected double monthlyFee(){
         return 2500;
     }
-
     @Override
-    public double totalFee() {
+    public double totalFee(){
         double total = super.totalFee();
-
-        if (months >= 6) {
+        if(months >= 6){
             total = total - (total * 0.10);
         }
-
         return total;
     }
-
     @Override
-    public void freeze(int days) throws FreezeLimitException {
+    public void freeze(int days) throws FreezeLimitException{
         int remaining = MAX_FREEZE_DAYS - frozenDays;
-
-        if (days < 1 || days > remaining) {
-            throw new FreezeLimitException(
-                "Freeze limit exceeded: only " + remaining + " day(s) left"
-            );
+        if(days < 1 || days > remaining){
+            throw new FreezeLimitException("Freeze limit exceeded: only " + remaining + " day(s) left");
         }
-
-        frozenDays += days;
+        frozenDays = frozenDays + days;
     }
-
     @Override
-    public int getFrozenDays() {
+    public int getFrozenDays(){
         return frozenDays;
     }
 }
